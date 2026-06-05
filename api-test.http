@@ -1,0 +1,33 @@
+### 1. ĐĂNG NHẬP LẤY TOKEN
+POST http://localhost:8080/api/inventory/auth/login
+Content-Type: application/json
+
+{
+  "username": "inventory_user",
+  "password": "123456"
+}
+
+> {%
+    client.global.set("access_token", response.body.accessToken);
+    client.global.set("refresh_token", response.body.refreshToken);
+%}
+
+### 2. GỌI API THỐNG KÊ
+GET http://localhost:8080/api/inventory/orders/my-summary
+Authorization: Bearer {{access_token}}
+
+### 3. DÙNG REFRESH TOKEN XIN CẤP LẠI ACCESS TOKEN MỚI
+POST http://localhost:8080/api/inventory/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "{{refresh_token}}"
+}
+
+### 4. ĐĂNG XUẤT
+POST http://localhost:8080/api/inventory/auth/logout
+Authorization: Bearer {{access_token}}
+
+### 5. GỌI LẠI API BẰNG TOKEN VỪA BỊ THU HỒI
+GET http://localhost:8080/api/inventory/orders/my-summary
+Authorization: Bearer {{access_token}}
